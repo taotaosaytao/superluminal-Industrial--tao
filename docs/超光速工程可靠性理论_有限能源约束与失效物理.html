@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="docx-page-size" content="A4">
+<title>超光速工程可靠性理论基础：有限能源约束下的系统可靠性与失效物理</title>
+<style>
+:root {
+  --fs-cover-kicker: 10.5pt;
+  --fs-cover-title: 33pt;
+  --fs-cover-subtitle: 15.5pt;
+  --fs-cover-meta: 11pt;
+  --fs-toc-title: 20pt;
+  --fs-toc-item: 11pt;
+  --fs-toc-sub: 10.5pt;
+  --fs-h1: 19pt;
+  --fs-h2: 14pt;
+  --fs-body: 12pt;
+  --fs-table: 10.5pt;
+  --fs-caption: 10.5pt;
+  --fs-note: 9.5pt;
+  --fs-small: 9pt;
+  --ff-heading: "SimHei", "Microsoft YaHei", "Heiti SC", sans-serif;
+  --ff-body: "SimSun", "Songti SC", "STSong", serif;
+  --lh-body: 1.75;
+  --lh-heading: 1.35;
+  --lh-table: 1.5;
+  --lh-toc: 1.6;
+  --fw-normal: 400;
+  --fw-bold: 700;
+  --color-primary: #1A1A1A;
+  --color-text: #222222;
+  --color-muted: #5F6368;
+  --color-border: #BFC3C7;
+  --color-border-light: #D9DCDE;
+  --color-bg-soft: #F2F2F0;
+  --color-accent: #8A3B2E;
+  --color-accent-soft: #F6EDEA;
+  --color-white: #FFFFFF;
+  --page-content-width: 15.6cm;
+  --w-full: 100%;
+  --space-0: 0;
+  --space-1: 0.2em;
+  --space-2: 0.35em;
+  --space-3: 0.5em;
+  --space-4: 0.75em;
+  --space-5: 1em;
+  --space-6: 1.25em;
+  --space-7: 1.6em;
+  --space-8: 2em;
+  --space-9: 2.6em;
+  --space-10: 3.2em;
+  --space-cover-top: 7.2cm;
+  --space-cover-meta: 2.4cm;
+  --border-table: 1px solid var(--color-border);
+  --border-accent: 2px solid var(--color-accent);
+  --border-hair: 1px solid var(--color-border-light);
+  --indent-body: 2em;
+  --indent-zero: 0;
+  --tracking-cover: 0.05em;
+  --tracking-kicker: 0.18em;
+  --tracking-toc: 0.12em;
+  --tracking-none: 0;
+}
+@page {
+  margin: 2.4cm 2.23cm 2.2cm 3.17cm;
+  @bottom-center {
+    content: counter(page);
+  }
+}
+@page cover {
+  margin: 2.4cm 2.23cm 2.2cm 3.17cm;
+  @bottom-center {
+    content: none;
+  }
+}
+section[role="cover"] {
+  page: cover;
+}
+body {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  background: var(--color-white);
+  max-width: var(--page-content-width);
+  margin-top: var(--space-0);
+  margin-bottom: var(--space-0);
+  margin-left: auto;
+  margin-right: auto;
+}
+.cover-kicker {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-cover-kicker);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-kicker);
+  color: var(--color-accent);
+  text-align: center;
+  text-indent: var(--indent-zero);
+  margin-top: var(--space-cover-top);
+  margin-bottom: var(--space-6);
+  margin-left: var(--space-0);
+  margin-right: var(--space-0);
+}
+.cover-title {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-cover-title);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-cover);
+  color: var(--color-primary);
+  text-align: center;
+  text-indent: var(--indent-zero);
+  margin-top: var(--space-0);
+  margin-bottom: var(--space-5);
+  margin-left: var(--space-0);
+  margin-right: var(--space-0);
+}
+.cover-subtitle {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-cover-subtitle);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-normal);
+  letter-spacing: var(--tracking-none);
+  color: var(--color-text);
+  text-align: center;
+  text-indent: var(--indent-zero);
+  margin-top: var(--space-0);
+  margin-bottom: var(--space-8);
+  margin-left: var(--space-6);
+  margin-right: var(--space-6);
+}
+.cover-scope {
+  font-family: var(--ff-body);
+  font-size: var(--fs-cover-meta);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-normal);
+  letter-spacing: var(--tracking-none);
+  color: var(--color-muted);
+  text-align: center;
+  text-indent: var(--indent-zero);
+  margin-top: var(--space-cover-meta);
+  margin-bottom: var(--space-2);
+  margin-left: var(--space-0);
+  margin-right: var(--space-0);
+}
+.cover-date {
+  font-family: var(--ff-body);
+  font-size: var(--fs-cover-meta);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-normal);
+  letter-spacing: var(--tracking-none);
+  color: var(--color-muted);
+  text-align: center;
+  text-indent: var(--indent-zero);
+  margin-top: var(--space-1);
+  margin-bottom: var(--space-0);
+  margin-left: var(--space-0);
+  margin-right: var(--space-0);
+}
+.cover-note {
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-normal);
+  letter-spacing: var(--tracking-none);
+  color: var(--color-muted);
+  text-align: center;
+  text-indent: var(--indent-zero);
+  margin-top: var(--space-9);
+  margin-bottom: var(--space-0);
+  margin-left: var(--space-6);
+  margin-right: var(--space-6);
+}
+.toc-title {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-toc-title);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-toc);
+  color: var(--color-primary);
+  text-align: center;
+  text-indent: var(--indent-zero);
+  margin-top: var(--space-9);
+  margin-bottom: var(--space-7);
+  margin-left: var(--space-0);
+  margin-right: var(--space-0);
+}
+.toc-list {
+  list-style: none;
+  font-family: var(--ff-body);
+  font-size: var(--fs-toc-item);
+  line-height: var(--lh-toc);
+  color: var(--color-text);
+  margin-top: var(--space-0);
+  margin-bottom: var(--space-0);
+}
+.toc-list ol {
+  list-style: none;
+  font-family: var(--ff-body);
+  font-size: var(--fs-toc-sub);
+  line-height: var(--lh-toc);
+  color: var(--color-text);
+  margin-top: var(--space-0);
+  margin-bottom: var(--space-2);
+}
+.toc-list li {
+  text-align: left;
+  text-indent: var(--indent-zero);
+  margin-top: var(--space-1);
+  margin-bottom: var(--space-1);
+}
+.toc-list a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+h1 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-none);
+  color: var(--color-primary);
+  text-align: left;
+  text-indent: var(--indent-zero);
+  margin-top: var(--space-9);
+  margin-bottom: var(--space-5);
+  padding-top: var(--space-0);
+  padding-bottom: var(--space-2);
+  padding-left: var(--space-0);
+  padding-right: var(--space-0);
+  border-bottom: var(--border-accent);
+  page-break-after: avoid;
+}
+.first-h1 {
+  margin-top: var(--space-0);
+}
+h2 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-none);
+  color: var(--color-primary);
+  text-align: left;
+  text-indent: var(--indent-zero);
+  margin-top: var(--space-7);
+  margin-bottom: var(--space-3);
+  page-break-after: avoid;
+}
+.body-p {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-normal);
+  color: var(--color-text);
+  text-align: justify;
+  text-indent: var(--indent-body);
+  margin-top: var(--space-0);
+  margin-bottom: var(--space-4);
+}
+.callout-p {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-normal);
+  color: var(--color-text);
+  text-align: justify;
+  text-indent: var(--indent-zero);
+  background: var(--color-accent-soft);
+  border-left: var(--border-accent);
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+.formula-p {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-normal);
+  color: var(--color-text);
+  text-align: center;
+  text-indent: var(--indent-zero);
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.short-list {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  margin-top: var(--space-0);
+  margin-bottom: var(--space-4);
+}
+.short-list li {
+  text-align: left;
+  text-indent: var(--indent-zero);
+  margin-top: var(--space-1);
+  margin-bottom: var(--space-1);
+}
+.data-table {
+  width: var(--w-full);
+  border-collapse: collapse;
+  font-family: var(--ff-body);
+  font-size: var(--fs-table);
+  line-height: var(--lh-table);
+  color: var(--color-text);
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-2);
+  margin-left: var(--space-0);
+  margin-right: var(--space-0);
+}
+.table-caption {
+  caption-side: top;
+  font-family: var(--ff-heading);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: center;
+  text-indent: var(--indent-zero);
+  margin-top: var(--space-0);
+  margin-bottom: var(--space-2);
+}
+.data-table th {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-table);
+  line-height: var(--lh-table);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: left;
+  text-indent: var(--indent-zero);
+  background: var(--color-bg-soft);
+  border: var(--border-table);
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+  vertical-align: middle;
+}
+.data-table td {
+  font-family: var(--ff-body);
+  font-size: var(--fs-table);
+  line-height: var(--lh-table);
+  font-weight: var(--fw-normal);
+  color: var(--color-text);
+  text-align: left;
+  text-indent: var(--indent-zero);
+  border: var(--border-table);
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+  vertical-align: top;
+}
+.table-note {
+  font-family: var(--ff-body);
+  font-size: var(--fs-note);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-normal);
+  color: var(--color-muted);
+  text-align: center;
+  text-indent: var(--indent-zero);
+  margin-top: var(--space-1);
+  margin-bottom: var(--space-5);
+}
+.ref-p {
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-normal);
+  color: var(--color-text);
+  text-align: left;
+  text-indent: var(--indent-zero);
+  margin-top: var(--space-0);
+  margin-bottom: var(--space-2);
+}
+.end-note {
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-normal);
+  color: var(--color-muted);
+  text-align: center;
+  text-indent: var(--indent-zero);
+  margin-top: var(--space-7);
+  margin-bottom: var(--space-0);
+}
+</style>
+</head>
+<body>
+<section role="cover">
+  <p class="cover-kicker">前沿物理与航天推进研究 · 专题理论文件</p>
+  <p class="cover-title">超光速工程可靠性理论基础</p>
+  <p class="cover-subtitle">有限能源约束下的系统可靠性、能量预算与失效物理</p>
+  <p class="cover-scope">研究对象：曲速驱动的负能泡壁 · 可穿越虫洞的负能喉部 · 有限能源系统的可靠度边界</p>
+  <p class="cover-date">2026 年 12 月</p>
+  <p class="cover-note">本文件与《超光速工程方案可行性研究：曲速驱动与可穿越虫洞》及《超光速工程可靠性试验大纲》配套使用；文中数量级均依赖所注假设，不构成工程实现承诺。</p>
+</section>
+<section role="cover">
+<nav class="doc-toc" aria-label="文档目录" data-levels="2">
+<p class="toc-title">目录</p>
+<ol class="toc-list" style="list-style:none"><li><a href="#s1">一、执行摘要</a><ol style="list-style:none"><li><a href="#s1-1">（一）主要结论</a></li><li><a href="#s1-2">（二）关键参数与量级</a></li><li><a href="#s1-3">（三）范围与边界声明</a></li></ol></li><li><a href="#s2">二、超光速可靠性问题的特殊结构</a><ol style="list-style:none"><li><a href="#s2-1">（一）经典可靠性工程的适用性与边界</a></li><li><a href="#s2-2">（二）三条超常约束</a></li><li><a href="#s2-3">（三）可靠性问题的统一提法</a></li></ol></li><li><a href="#s3">三、可靠性数学基础与向极端条件的扩展</a><ol style="list-style:none"><li><a href="#s3-1">（一）可靠度、失效率与寿命</a></li><li><a href="#s3-2">（二）威布尔分布与失效模式</a></li><li><a href="#s3-3">（三）系统模型与冗余的物理上限</a></li><li><a href="#s3-4">（四）加速寿命与退化模型</a></li><li><a href="#s3-5">（五）小样本可靠性与贝叶斯更新</a></li><li><a href="#s3-6">（六）面向超光速工程的扩展定义</a></li></ol></li><li><a href="#s4">四、能量可靠性理论：有限能源约束下的系统设计</a><ol style="list-style:none"><li><a href="#s4-1">（一）可用能、比能与储能层级</a></li><li><a href="#s4-2">（二）能量收支方程与净可用能判据</a></li><li><a href="#s4-3">（三）曲速泡与虫洞的能量需求标度</a></li><li><a href="#s4-4">（四）有限能源的可行性边界</a></li><li><a href="#s4-5">（五）能量循环、储能效率与熵代价</a></li></ol></li><li><a href="#s5">五、量子可靠性约束：负能量寿命与可持续性上限</a><ol style="list-style:none"><li><a href="#s5-1">（一）Ford–Roman 量子不等式</a></li><li><a href="#s5-2">（二）可持续负能密度上限函数</a></li><li><a href="#s5-3">（三）几何需求与量子允许的缺口</a></li><li><a href="#s5-4">（四）负能供给的随机模型</a></li><li><a href="#s5-5">（五）可检验的探针假设 H1–H3</a></li></ol></li><li><a href="#s6">六、失效物理、失效模式与失效级联</a><ol style="list-style:none"><li><a href="#s6-1">（一）曲速系统的失效模式</a></li><li><a href="#s6-2">（二）虫洞系统的失效模式</a></li><li><a href="#s6-3">（三）共因失效与负能量单点</a></li><li><a href="#s6-4">（四）可靠度框图与数值示例</a></li><li><a href="#s6-5">（五）设计准则</a></li></ol></li><li><a href="#s7">七、理论边界的定量结论</a><ol style="list-style:none"><li><a href="#s7-1">（一）三类“不可能”的区分</a></li><li><a href="#s7-2">（二）改变结论所需的条件</a></li><li><a href="#s7-3">（三）与经典航天可靠性工程的对照</a></li></ol></li><li><a href="#s8">八、结论与建议</a><ol style="list-style:none"><li><a href="#s8-1">（一）主要结论</a></li><li><a href="#s8-2">（二）理论侧研究议程</a></li><li><a href="#s8-3">（三）与试验文件的接口</a></li></ol></li><li><a href="#s9">参考文献</a></li></ol>
+</nav>
+</section>
+
+
+
+<section role="body" data-page-restart="1">
+
+<div class="executive-summary">
+<h1 id="s1" class="first-h1">一、执行摘要</h1>
+
+<p class="body-p">本文件为超光速工程建立一套可靠性理论框架，回答一个具体问题：如果曲速驱动或可穿越虫洞在原理上成立，那么在<strong>有限能源</strong>条件下，系统的可靠性能否定义、能否计算、能否通过试验检验，以及哪些物理定律为它给出上限。文件不讨论“能否造出飞船”，而是把已有可行性研究的结论翻译成可靠性工程可以操作的语言：可靠度函数、失效分布、能量预算、失效模式与可检验假设。</p>
+
+<p class="callout-p"><strong>核心判断：</strong>超光速工程的可靠性问题，本质不是传统意义上的零件磨损失效，而是“负能量供应在幅度与持续时间上同时满足量子不等式”的概率问题。在标准物理框架内，该概率对宏观任务近似为零；因此本文件当前的主要用途，是给出定量的否决边界与可证伪的试验接口，而不是为工程成功提供保证。</p>
+
+<h2 id="s1-1">（一）主要结论</h2>
+
+<p class="body-p"><strong>1. 经典可靠性工具仍适用，但必须扩展三类变量。</strong>可靠度 R(t)、失效率 λ(t)、威布尔分布、FMEA、故障树、加速寿命试验等方法继续有效；但它们默认“失效可统计、应力可加速、冗余可改善系统”。超光速系统必须额外引入能量可靠度、能量裕度与量子时间约束三类变量，否则模型会给出虚假的乐观结论。</p>
+
+<p class="body-p"><strong>2. 有限能源的第一判据是净可用能必须为正。</strong>系统总能量收支写为 E<sub>总</sub>=E<sub>负能</sub>+E<sub>正能代价</sub>+E<sub>控制</sub>+E<sub>损耗</sub>，任何宏观任务的能量需求 E<sub>req</sub> 必须小于可收集与可储存的总能 E<sub>avail</sub>。按已知标度，1 m 喉部需约 1.2×10<sup>44</sup> J（约 0.7 个木星质量当量），100 m 曲速泡（壁厚 1 m）需约 1.2×10<sup>48</sup> J（约 6.8 个太阳的质能）。即使把太阳一生全部辐射算作可用能，也只够约一个 1 m 喉部。</p>
+
+<p class="body-p"><strong>3. 量子不等式给出负能量的“幅度-寿命”硬上限。</strong>沿类时世界线、在采样时间 τ 内平均的负能密度满足 ⟨ρ⟩<sub>τ</sub> ≥ −3ħ/(32π²c³τ⁴)，数值系数 C<sub>QI</sub>=3.72×10<sup>−62</sup> J·s⁴/m³。取 τ=1 µs，允许 |ρ|≤3.7×10<sup>−38</sup> J/m³；取 τ=1 s 仅 3.7×10<sup>−62</sup> J/m³；取 τ=1 fs 为 3.7×10<sup>−2</sup> J/m³。1 µm 间距的卡西米尔负能密度约 −4.3×10<sup>−4</sup> J/m³，其对应的允许维持时间仅约 3 fs。宏观需求 10<sup>43</sup>–10<sup>44</sup> J/m³ 对应的允许时间约 4×10<sup>−27</sup> s。</p>
+
+<p class="body-p"><strong>4. 负能量不能像燃料一样冗余。</strong>冗余是经典可靠性提升系统可靠度的主要手段，但负能单元在时空同一点叠加时，总负能密度更高、量子不等式允许的时间更短。因此 n 个负能单元并联不能提高可靠性，只会把可用时间压得更短。超光速系统的可靠性不能靠“多带几份负能量”解决，只能靠降低需求或缩短任务窗口。</p>
+
+<p class="body-p"><strong>5. 宏观任务的可靠度在已知物理下下溢为零。</strong>若以 QI 上限估算，维持 10<sup>44</sup> J/m³ 达一年（τ≈3.15×10<sup>7</sup> s）所需的允许负能密度仅约 3.7×10<sup>−92</sup> J/m³，与需求相差约 136 个数量级；按指数抑制模型 exp(−Λ) 估算，可靠度是 exp(−10<sup>136</sup>) 量级，在数值上等于零。这个结论对曲速泡与虫洞喉部都成立。</p>
+
+<p class="body-p"><strong>6. 提出三项可检验的探针假设。</strong>为使可靠性理论不停留在“必然失败”的断言，本文件提出 H1–H3 三项假设——幅度-寿命指数抑制、应力-寿命逆幂律标度、可用能-可靠度不等式——它们均可被现有或近期可建的台架试验证伪，具体试验方案见配套的试验大纲。三项假设目前均<strong>未经实验支持</strong>，仅为判决性试验设计提供靶标。</p>
+
+<h2 id="s1-2">（二）关键参数与量级</h2>
+
+<table class="data-table">
+  <caption class="table-caption">表 1 可靠性理论涉及的关键参数与量级</caption>
+  <colgroup>
+    <col width="22%">
+    <col width="30%">
+    <col width="22%">
+    <col width="26%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>参数</th>
+      <th>表达式</th>
+      <th>数值</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>量子不等式系数 C<sub>QI</sub></td>
+      <td>3ħ/(32π²c³)</td>
+      <td>3.72×10<sup>−62</sup> J·s⁴/m³</td>
+      <td>标量场、类时世界线形式</td>
+    </tr>
+    <tr>
+      <td>可持续负能密度上限 ρ<sub>c</sub>(τ)</td>
+      <td>C<sub>QI</sub>/τ⁴</td>
+      <td>τ=1 µs 时 3.7×10<sup>−38</sup> J/m³</td>
+      <td>随时间四次方衰减</td>
+    </tr>
+    <tr>
+      <td>卡西米尔负能密度（d=1 µm）</td>
+      <td>−π²ħc/(720d⁴)</td>
+      <td>−4.3×10<sup>−4</sup> J/m³</td>
+      <td>对应允许维持时间约 3 fs</td>
+    </tr>
+    <tr>
+      <td>1 m 喉部负能需求</td>
+      <td>c⁴r<sub>0</sub>/G 量级</td>
+      <td>1.2×10<sup>44</sup> J</td>
+      <td>约 0.7 个木星质量当量</td>
+    </tr>
+    <tr>
+      <td>100 m 曲速泡需求（壁厚 1 m）</td>
+      <td>(c⁴/G)R²/Δ 量级</td>
+      <td>1.2×10<sup>48</sup> J</td>
+      <td>约 6.8 个太阳的质能</td>
+    </tr>
+    <tr>
+      <td>太阳年辐射总量</td>
+      <td>L<sub>⊙</sub>×1 年</td>
+      <td>1.21×10<sup>34</sup> J</td>
+      <td>仅够 1 m 喉部的 10<sup>−10</sup></td>
+    </tr>
+    <tr>
+      <td>QI 负荷</td>
+      <td>Λ=|ρ|τ⁴/C<sub>QI</sub></td>
+      <td>量级指标</td>
+      <td>Λ&lt;1 为量子不等式允许区；Λ≫1 为禁止区</td>
+    </tr>
+  </tbody>
+</table>
+<p class="table-note">注：数值取自标准常数计算，量级估算依赖度规与剖面假设；详见第四、五章。</p>
+
+<h2 id="s1-3">（三）范围与边界声明</h2>
+
+<p class="body-p">本文件是理论文件，不是工程设计文件，也不是对超光速可行性的重新论证。三条边界必须先说明。第一，文件以 2026 年公开文献中对曲速度规、可穿越虫洞和量子不等式的认识为基础；如果这些物理前提被新实验推翻，本文件的定量结论需要重算，但可靠性理论框架本身仍然适用。第二，文中所有可靠性数值（如能量裕度对应的失效概率）都是<strong>在给定假设下的示范计算</strong>，不是测量结果。第三，文件提出的 H1–H3 假设是待验猜想而非结论，任何把它们当作已成立理论的引用都违背本文件原意。</p>
+</div>
+
+<h1 id="s2">二、超光速可靠性问题的特殊结构</h1>
+
+<p class="body-p">可靠性工程起源于航空电子与导弹系统，它处理的是“大量相同零件在应力下的失效统计”。把同一套方法搬到超光速系统，第一步不是套公式，而是检查它的基本假设是否还成立。本章说明经典可靠性理论在哪里适用、在哪里必须改写，并给出全文件统一使用的可靠性提法。</p>
+
+<h2 id="s2-1">（一）经典可靠性工程的适用性与边界</h2>
+
+<p class="body-p">经典可靠性工程依赖三条默认前提：其一，失效是大量可重复事件的统计结果，因而可以用分布描述（威布尔、对数正态、指数分布等）；其二，失效机理可通过提高应力（温度、电压、振动、循环）加速，从而在有限时间内外推任务寿命；其三，系统可以通过冗余、维修、降额与设计裕度提高可靠度。这三条共同支撑了从浴盆曲线到 FMEA/FTA、从加速寿命试验到可靠性增长的整套方法。</p>
+
+<p class="body-p">超光速系统对这三条前提的满足程度差异很大。失效的统计描述目前不存在，因为没有一件超光速装置被制造过，甚至没有可测的宏观负能样本；加速寿命的第二条前提在原则上仍可用于负能单元（卡西米尔腔、压缩态、超导谐振腔）这类可制造的子部件，但无法加速整个曲速泡；第三条前提——冗余——在负能量问题上失效，原因将在第三章说明。因此，可用的路线是把超光速系统拆成“可试验的物理子部件”和“不可试验的几何整体”两层：前者按经典可靠性方法处理，后者按物理定律约束给出边界。</p>
+
+<h2 id="s2-2">（二）三条超常约束</h2>
+
+<p class="body-p"><strong>约束一：量子时间约束。</strong>量子场论允许局部负能，但要求负能密度越高、允许维持的时间越短。Ford 与 Roman 的量子不等式把这一权衡写成四次方反比关系。它是一条物理定律级的约束，不是工程难度，因此直接进入可靠性模型的本构关系，而不是作为“设计余量”处理。</p>
+
+<p class="body-p"><strong>约束二：动力学稳定性。</strong>曲速泡壁与虫洞喉部不是静态的钢筋混凝土结构，而是由应力-能量张量支撑的几何。已有研究表明，动态曲速泡存在半经典不稳定性，喉部存在闭合趋势；即便几何上自洽，能否稳定维持本身就是可靠性问题。稳定性属于“一旦失效就不可恢复”的类别，不能按可维修系统建模。</p>
+
+<p class="body-p"><strong>约束三：负能量不可冗余。</strong>经典系统可以用并联冗余把单点可靠度从 0.9 提到 0.99（两套相同单元并联）。负能单元不可以：如果两套装置在同一时空点叠加负能密度，总密度增大，量子不等式允许的时间反而缩短。这一约束意味着超光速系统的可靠度上限由单一物理机制决定，无法通过增加部件数量绕开。</p>
+
+<h2 id="s2-3">（三）可靠性问题的统一提法</h2>
+
+<p class="body-p">对任一候选方案，把任务剖面划分为四个阶段：<strong>A 产生</strong>（建立负能区或喉部）、<strong>B 维持</strong>（在任务时间内保持所需负能密度）、<strong>C 操控</strong>（加速、转向、减速、关闭）、<strong>D 收尾</strong>（安全耗散，不遗留危害）。系统可靠度定义为四阶段全部成功的概率：</p>
+
+<p class="formula-p">$$R_S(T) = P(A \cap B \cap C \cap D) = \prod_{k \in \{A,B,C,D\}} R_k(T)$$</p>
+
+<p class="body-p">当阶段之间的失效事件不独立时（例如负能源共因失效），乘积须用条件概率替换，或直接用故障树最小割集计算。这一提法把复杂的物理问题拆成四个可分别评估可靠度的阶段，后续各章分别给出每个阶段的能量约束、量子约束与失效模式。</p>
+
+<h1 id="s3">三、可靠性数学基础与向极端条件的扩展</h1>
+
+<p class="body-p">本章先复述可靠性工程的标准公式，再逐项说明其在超光速条件下的修改。公式本身是通用的；修改的是参数的含义与取值边界。</p>
+
+<h2 id="s3-1">（一）可靠度、失效率与寿命</h2>
+
+<p class="body-p">设产品寿命 T 为随机变量，可靠度、失效分布密度与失效率分别定义为：</p>
+
+<p class="formula-p">$$R(t) = 1 - F(t) = \exp\left(-\int_0^t \lambda(u)\,du\right), \quad f(t) = -\frac{dR}{dt}, \quad \lambda(t) = \frac{f(t)}{R(t)}$$</p>
+
+<p class="body-p">平均失效前时间（MTTF）与平均故障间隔（MTBF，可修系统）分别是 MTTF=∫<sub>0</sub><sup>∞</sup>R(t)dt 与 MTBF=MTTF+MTTR。经典浴盆曲线把寿命分成三段：早期失效期（λ 递减，制造缺陷）、偶然失效期（λ 近似常数）、耗损失效期（λ 递增，老化与磨损）。超光速系统目前没有浴盆曲线——连一个可测样本都没有；可靠性的研究对象因此转为“可试验子部件”的曲线与“整体几何”的物理边界。</p>
+
+<h2 id="s3-2">（二）威布尔分布与失效模式</h2>
+
+<p class="body-p">威布尔分布是可靠性工程最常用的寿命分布：</p>
+
+<p class="formula-p">$$R(t) = \exp\left[-\left(\frac{t}{\eta}\right)^{\beta}\right], \quad \lambda(t) = \frac{\beta}{\eta}\left(\frac{t}{\eta}\right)^{\beta-1}$$</p>
+
+<p class="body-p">其中 η 为尺度参数（特征寿命），β 为形状参数。β&lt;1 对应早期失效（缺陷主导），β=1 退化为指数分布（随机失效），β&gt;1 对应磨损失效（失效随使用时间加速）。对负能单元而言，β 是未知的：如果负能来源是量子涨落驱动的，β 可能接近 1；如果存在累积损伤（腔壁污染、界面退化、材料疲劳），β 将大于 1。第五章的假设 H2 正是把 β 与量子负荷联系起来。可靠性理论在当前阶段的核心任务之一，就是通过台架试验把 β 和 η 测出来。</p>
+
+<h2 id="s3-3">（三）系统模型与冗余的物理上限</h2>
+
+<p class="body-p">独立串联系统的可靠度是各单元可靠度之积，独立并联系统（至少一个成功）为：</p>
+
+<p class="formula-p">$$R_s = \prod_{i=1}^{n} R_i, \qquad R_p = 1 - \prod_{i=1}^{n}(1 - R_i)$$</p>
+
+<p class="body-p">数值上，5 个 R=0.99 的单元串联得到 0.951；串联链路中任一单元降到 0.9，整链可靠度立即降到 0.90 以下；两套 R=0.9 的单元并联可升到 0.99。这就是冗余的威力，也是可靠性工程最常用的手段。但这一手段在负能量上失效，理由可以写成一条命题。</p>
+
+<p class="callout-p"><strong>命题（负能不可冗余）：</strong>设 n 个负能单元可在同一时空区域叠加，总负能密度 |ρ<sub>tot</sub>|=Σ|ρ<sub>i</sub>|。由于 QI 对总密度的约束仍为 ⟨ρ<sub>tot</sub>⟩<sub>τ</sub> ≥ −C<sub>QI</sub>/τ⁴，叠加后总密度越大，允许维持的时间越短。因此负能冗余不提高可靠度，反而把可用时间压缩。推论：超光速系统的可靠度不能通过并联负能单元提升，只能通过降低需求密度、缩短任务窗口、或发明不依赖负能的新机制来提升。</p>
+
+<p class="body-p">该命题基于标准 QI 形式；若未来实验发现 QI 被违反（第五章 H1 的检验目标），命题需要重写。在现有知识范围内，它是“负能量不可储存、不可囤积”的严格表达。</p>
+
+<h2 id="s3-4">（四）加速寿命与退化模型</h2>
+
+<p class="body-p">加速寿命试验通过提高应力缩短试验时间，再外推任务剖面。三种标准模型是：阿伦尼乌斯模型（温度应力，k=A·exp(−E<sub>a</sub>/k<sub>B</sub>T)，寿命与速率成反比）；逆幂律模型（电应力、机械应力，L=L<sub>0</sub>(S/S<sub>0</sub>)<sup>−n</sup>）；Coffin–Manson 模型（热循环疲劳，N<sub>f</sub>=C(ΔT)<sup>−m</sup>，m 通常约 2）。对超光速相关子部件，可用的加速应力包括：腔体温度、驱动功率、脉冲重复频率、负能密度峰值与维持时间。把量子负荷 Λ=|ρ|τ⁴/C<sub>QI</sub> 作为广义应力，即可把逆幂律写成 L(Λ)=L<sub>0</sub>Λ<sup>−n</sup>，这就是 H2 的形式。</p>
+
+<h2 id="s3-5">（五）小样本可靠性与贝叶斯更新</h2>
+
+<p class="body-p">当试验只能做少量样本时，可靠性结论必须带置信度。最常用的是零失效样本公式：若 n 个样本试验 t 时间无一失效，则置信度 C 下可靠度下限 R<sub>L</sub>=R<sup>1/n</sup>，等价地 n=ln(1−C)/ln(R)。数值见表 2。贝叶斯方法则把先验知识与试验数据合并：后验分布正比于先验与似然的乘积，适合“先验来自物理模型、数据来自台架”的超光速场景。</p>
+
+<table class="data-table">
+  <caption class="table-caption">表 2 零失效试验所需样本量 n 与置信度、可靠度的关系</caption>
+  <colgroup>
+    <col width="25%">
+    <col width="25%">
+    <col width="25%">
+    <col width="25%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>目标可靠度 R</th>
+      <th>置信度 C=90%</th>
+      <th>置信度 C=95%</th>
+      <th>适用场景示例</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0.90</td>
+      <td>22 件</td>
+      <td>28 件</td>
+      <td>子部件筛选试验</td>
+    </tr>
+    <tr>
+      <td>0.95</td>
+      <td>45 件</td>
+      <td>58 件</td>
+      <td>台架级可靠性验证</td>
+    </tr>
+    <tr>
+      <td>0.99</td>
+      <td>229 件</td>
+      <td>298 件</td>
+      <td>高可靠分系统</td>
+    </tr>
+  </tbody>
+</table>
+<p class="table-note">注：n=ln(1−C)/ln(R)，假设寿命服从指数分布且试验期间无失效。该表用于说明“可靠性等级每提高一个数量级，样本量近似按比例增加”。</p>
+
+<h2 id="s3-6">（六）面向超光速工程的扩展定义</h2>
+
+<p class="body-p">在上述经典定义之上，本文件给出六项扩展定义（表 3），作为能量可靠性与量子可靠性分析的共同语言。</p>
+
+<table class="data-table">
+  <caption class="table-caption">表 3 超光速可靠性理论的六项扩展定义</caption>
+  <colgroup>
+    <col width="18%">
+    <col width="28%">
+    <col width="30%">
+    <col width="24%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>名称</th>
+      <th>表达式</th>
+      <th>物理含义</th>
+      <th>当前可测性</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>能量可靠度 R<sub>E</sub>(T)</td>
+      <td>P(E<sub>avail</sub>(t) ≥ E<sub>req</sub>(t), ∀t∈[0,T])</td>
+      <td>有限能源在任务全程满足需求且无能量亏空的概率</td>
+      <td>子部件可测；整机不可测</td>
+    </tr>
+    <tr>
+      <td>能量裕度 M<sub>E</sub></td>
+      <td>(E<sub>avail</sub>−E<sub>req</sub>)/E<sub>req</sub></td>
+      <td>相对冗余量；需配合分散度使用</td>
+      <td>可建模计算</td>
+    </tr>
+    <tr>
+      <td>能量可靠性指标 β<sub>E</sub></td>
+      <td>ln(E<sub>avail</sub>/E<sub>req</sub>) 经均方差归一</td>
+      <td>类似结构可靠性中的可靠性指标</td>
+      <td>需分布假设</td>
+    </tr>
+    <tr>
+      <td>量子负荷 Λ</td>
+      <td>|ρ|τ⁴/C<sub>QI</sub></td>
+      <td>负能密度与维持时间对 QI 的归一化占用；Λ&lt;1 允许，Λ&gt;1 禁止</td>
+      <td>实验可测</td>
+    </tr>
+    <tr>
+      <td>任务保时率 P<sub>hold</sub>(T)</td>
+      <td>负能区维持时间 ≥ T 的概率</td>
+      <td>直接回答“能否维持一个任务窗口”</td>
+      <td>类比装置可测</td>
+    </tr>
+    <tr>
+      <td>不可逆性指标 I<sub>irr</sub></td>
+      <td>τ<sub>hold</sub>/(ρ<sub>c</sub>(τ) 对应的允许时间)</td>
+      <td>&gt;1 表示超出量子允许窗口</td>
+      <td>可计算</td>
+    </tr>
+  </tbody>
+</table>
+<p class="table-note">注：β<sub>E</sub> 的写法在第四章给出；Λ 与 I<sub>irr</sub> 在标准 QI 成立时为等价判据的两种表述。</p>
+
+<h1 id="s4">四、能量可靠性理论：有限能源约束下的系统设计</h1>
+
+<p class="body-p">本章处理问题的另一半：即使暂时放下负能量的来源，仅仅从“能量总量有限”出发，系统的可靠度能到什么程度。这一层不需要任何新物理，只需要能量守恒、储能密度与热力学第二定律；它给出的是一切方案的共同地板。</p>
+
+<h2 id="s4-1">（一）可用能、比能与储能层级</h2>
+
+<p class="body-p">质量比能（J/kg）决定“为一个给定能量需求要带多少质量”。表 4 按比能从小到大列出主要储能方式，并给出满足 1 m 喉部（1.2×10<sup>44</sup> J）与 100 m 曲速泡（1.2×10<sup>48</sup> J）所需的质量。这里假设 100% 转换效率，实际值还要乘以效率系数（化学转换通常低于 40%，聚变约 10%–30%，反物质链更低）。</p>
+
+<table class="data-table">
+  <caption class="table-caption">表 4 储能层级与超光速能量需求对应的储能质量</caption>
+  <colgroup>
+    <col width="22%">
+    <col width="16%">
+    <col width="21%">
+    <col width="21%">
+    <col width="20%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>储能方式</th>
+      <th>比能（J/kg）</th>
+      <th>1 m 喉部所需质量</th>
+      <th>100 m 泡所需质量</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>锂离子电池</td>
+      <td>约 7×10<sup>5</sup></td>
+      <td>约 1.7×10<sup>38</sup> kg</td>
+      <td>约 1.7×10<sup>42</sup> kg</td>
+      <td>约 10<sup>8</sup>/10<sup>12</sup> 个木星</td>
+    </tr>
+    <tr>
+      <td>飞轮储能</td>
+      <td>约 5×10<sup>5</sup></td>
+      <td>约 2.4×10<sup>38</sup> kg</td>
+      <td>约 2.4×10<sup>42</sup> kg</td>
+      <td>受材料强度上限约束</td>
+    </tr>
+    <tr>
+      <td>化学燃料（汽油）</td>
+      <td>约 4.6×10<sup>7</sup></td>
+      <td>约 2.6×10<sup>36</sup> kg</td>
+      <td>约 2.6×10<sup>40</sup> kg</td>
+      <td>约 10<sup>6</sup>/10<sup>10</sup> 个太阳</td>
+    </tr>
+    <tr>
+      <td>核裂变（<sup>235</sup>U）</td>
+      <td>约 8.2×10<sup>13</sup></td>
+      <td>约 1.5×10<sup>30</sup> kg</td>
+      <td>约 1.5×10<sup>34</sup> kg</td>
+      <td>百万—百万太阳质量级</td>
+    </tr>
+    <tr>
+      <td>D–T 聚变</td>
+      <td>约 3.4×10<sup>14</sup></td>
+      <td>约 3.6×10<sup>29</sup> kg</td>
+      <td>约 3.6×10<sup>33</sup> kg</td>
+      <td>约 0.18/180 个太阳质量</td>
+    </tr>
+    <tr>
+      <td>正反物质湮灭</td>
+      <td>约 1.8×10<sup>17</sup></td>
+      <td>约 6.7×10<sup>26</sup> kg</td>
+      <td>约 6.7×10<sup>30</sup> kg</td>
+      <td>约 112/1120 个地球质量</td>
+    </tr>
+  </tbody>
+</table>
+<p class="table-note">注：按 E=1.21×10<sup>44</sup> J（喉部）与 1.21×10<sup>48</sup> J（曲速泡，R=100 m、Δ=1 m）计算；质量比能按燃料总质量计，未计氧化剂、容器与转换效率损失。</p>
+
+<p class="body-p">从表中可以读出一个结论：即使使用正反物质湮灭——人类已知的最高比能过程——制造一个 1 m 喉部也需要约 10<sup>27</sup> kg 的反物质与物质，相当于上百个地球的质量；如果不用反物质，聚变燃料质量上升到 0.18 个太阳质量，裂变燃料则达 1.5×10<sup>30</sup> kg，超过了太阳质量的一半。这是任何可靠性模型都无法绕过的质量-能量约束。</p>
+
+<h2 id="s4-2">（二）能量收支方程与净可用能判据</h2>
+
+<p class="body-p">把系统在任务时长 T 内的能量写成收支形式：</p>
+
+<p class="formula-p">$$E_{\mathrm{avail}}(T) = E_{\mathrm{stored}} + \int_0^T P_{\mathrm{collect}}(t)\,dt, \qquad E_{\mathrm{req}}(T) = E_{\mathrm{neg}} + E_{\mathrm{pos}} + E_{\mathrm{ctrl}} + E_{\mathrm{loss}}$$</p>
+
+<p class="body-p">系统成立的<strong>能量可行判据</strong>是 E<sub>avail</sub>(T) ≥ E<sub>req</sub>(T) 对任务全程成立。可用能（㶲）概念进一步扣掉无法做功的部分：E<sub>x</sub>=(H−H<sub>0</sub>)−T<sub>0</sub>(S−S<sub>0</sub>)，其中 T<sub>0</sub> 为环境温度。热力学第二定律保证任何转换过程的熵增非负，因此 E<sub>x</sub> 总是小于总能，能量“循环利用”只能减少浪费，不能增加可用能总量。</p>
+
+<p class="body-p">在随机意义上，E<sub>avail</sub> 与 E<sub>req</sub> 都不是确定数。定义能量裕度 m=E<sub>avail</sub>/E<sub>req</sub>−1，能量可靠性指标 β<sub>E</sub>=m/√(CV<sub>a</sub>²+CV<sub>r</sub>²)（CV 为两侧的变异系数），则能量失效概率 P<sub>f</sub>=Φ(−β<sub>E</sub>)。这一形式与结构可靠性中的应力-强度干涉模型完全一致：需求是应力，供给是强度。</p>
+
+<table class="data-table">
+  <caption class="table-caption">表 5 能量裕度与能量失效概率示例（需求波动与供给波动合成）</caption>
+  <colgroup>
+    <col width="20%">
+    <col width="22%">
+    <col width="22%">
+    <col width="20%">
+    <col width="16%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>能量裕度 m</th>
+      <th>供给变异 CV<sub>a</sub></th>
+      <th>需求变异 CV<sub>r</sub></th>
+      <th>β<sub>E</sub></th>
+      <th>失效概率 P<sub>f</sub></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>20%</td>
+      <td>10%</td>
+      <td>10%</td>
+      <td>1.41</td>
+      <td>约 7.9×10<sup>−2</sup></td>
+    </tr>
+    <tr>
+      <td>20%</td>
+      <td>5%</td>
+      <td>5%</td>
+      <td>2.83</td>
+      <td>约 2.3×10<sup>−3</sup></td>
+    </tr>
+    <tr>
+      <td>50%</td>
+      <td>10%</td>
+      <td>10%</td>
+      <td>3.54</td>
+      <td>约 2.0×10<sup>−4</sup></td>
+    </tr>
+    <tr>
+      <td>100%</td>
+      <td>20%</td>
+      <td>20%</td>
+      <td>3.54</td>
+      <td>约 2.0×10<sup>−4</sup></td>
+    </tr>
+  </tbody>
+</table>
+<p class="table-note">注：P<sub>f</sub>=Φ(−β<sub>E</sub>)，标准正态分布单侧概率。表中数值为示范计算，用于说明“裕度翻倍不如把波动减半有效”。</p>
+
+<h2 id="s4-3">（三）曲速泡与虫洞的能量需求标度</h2>
+
+<p class="body-p">两条路线的能量需求都可写成几何与速度的函数。曲速泡按壁面积分并代入量子不等式后，总负能量标度为：</p>
+
+<p class="formula-p">$$|E_{\mathrm{warp}}| \;\sim\; \frac{c^4}{G}\,\frac{v_s^2 R^2}{\Delta}\,f_{\mathrm{geo}}, \qquad |E_{\mathrm{throat}}| \;\sim\; \frac{c^4}{G}\,r_0\,f_{\mathrm{th}}$$</p>
+
+<p class="body-p">其中 R 为泡半径、Δ 为壁厚、v<sub>s</sub> 为泡速度、r<sub>0</sub> 为喉部半径，f<sub>geo</sub> 与 f<sub>th</sub> 是量级为 1 的几何系数（不同剖面与壳层模型会改变它们，但不改变标度）。取 f=1 作量级估算：R=100 m、Δ=1 m、v<sub>s</sub>≈c 时，1.21×10<sup>48</sup> J；Δ=1 mm 时升至 1.21×10<sup>51</sup> J；r<sub>0</sub>=1 m 时 1.21×10<sup>44</sup> J；r<sub>0</sub>=1.3×10<sup>8</sup> m（潮汐力限制下的人体可承受喉部）时约 1.3×10<sup>35</sup> kg 当量，即约 7×10<sup>4</sup> 个太阳质量。</p>
+
+<p class="body-p">需要强调，上述标度是“需求侧”的。文献中更精细的构造会改变系数与几何因子：Van den Broeck 型细颈大肚几何把总量压到太阳质量级，Fuchs 等 2024 年的恒速亚光速解在 10–20 m 壳层中只需约 2.365 个木星质量的正 ADM 质量，速度约 0.04c；White 2012 年宣称的数百千克方案依赖特定振荡假设且未被独立验证。对可靠性的含义是：需求侧的标度律决定了能量预算表，而精细构造只能改变系数，不能消除“负能量需求随几何尺度增长”的本质。</p>
+
+<h2 id="s4-4">（四）有限能源的可行性边界</h2>
+
+<p class="body-p">把需求侧与人类可获取的能源上限放在一张表里，可以读出“有限能源”究竟有多有限。表 6 用四个参照量：全球年一次能源消费（约 6×10<sup>20</sup> J）、太阳年辐射（1.21×10<sup>34</sup> J）、太阳质能（1.79×10<sup>47</sup> J）、可观测宇宙普通物质质能（约 1.35×10<sup>70</sup> J）。</p>
+
+<table class="data-table">
+  <caption class="table-caption">表 6 能源上限与超光速需求的数量级对照</caption>
+  <colgroup>
+    <col width="26%">
+    <col width="20%">
+    <col width="20%">
+    <col width="18%">
+    <col width="16%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>能源/系统</th>
+      <th>可提供能量（J）</th>
+      <th>折合 1 m 喉部个数</th>
+      <th>折合 100 m 泡个数</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>全球年一次能源</td>
+      <td>约 6×10<sup>20</sup></td>
+      <td>约 5×10<sup>−24</sup></td>
+      <td>约 5×10<sup>−28</sup></td>
+      <td>人类文明一年总量</td>
+    </tr>
+    <tr>
+      <td>太阳年辐射</td>
+      <td>1.21×10<sup>34</sup></td>
+      <td>约 1×10<sup>−10</sup></td>
+      <td>约 1×10<sup>−14</sup></td>
+      <td>需约 10<sup>10</sup> 年积累</td>
+    </tr>
+    <tr>
+      <td>太阳质能（100%）</td>
+      <td>1.79×10<sup>47</sup></td>
+      <td>约 1.5×10<sup>3</sup></td>
+      <td>约 0.15</td>
+      <td>泡需 6.8 个太阳质能</td>
+    </tr>
+    <tr>
+      <td>银河系光度·1 年</td>
+      <td>约 4.8×10<sup>44</sup></td>
+      <td>约 4</td>
+      <td>约 4×10<sup>−4</sup></td>
+      <td>银河系全部辐射</td>
+    </tr>
+    <tr>
+      <td>可观测宇宙普通物质</td>
+      <td>约 1.35×10<sup>70</sup></td>
+      <td>约 1.1×10<sup>26</sup></td>
+      <td>约 1.1×10<sup>22</sup></td>
+      <td>理论上限，非可及</td>
+    </tr>
+  </tbody>
+</table>
+<p class="table-note">注：按需求 1.21×10<sup>44</sup> J（1 m 喉部）与 1.21×10<sup>48</sup> J（100 m 泡）折算；银河系光度取 1.5×10<sup>37</sup> W；宇宙普通物质质量取 1.5×10<sup>53</sup> kg。表中“个数”仅表示能量数量级，不代表工程可行。</p>
+
+<p class="body-p">表 6 的含义是直白的：在“仅使用人类可收集能量”的约束下，两条路线的能量可靠度都远低于任何工程门槛。只有当可收集能量达到恒星甚至星系尺度时，需求侧才可能被满足；而这时“有限能源”的问题就从“够不够”变成“如何收集、如何储存、如何管理”——这正是卡达舍夫等级（Kardashev scale）意义上的文明尺度问题。</p>
+
+<h2 id="s4-5">（五）能量循环、储能效率与熵代价</h2>
+
+<p class="body-p">“有限能源实现”的另一层含义是尽可能循环使用能量。对脉冲系统，储能单元的损耗用品质因数 Q 描述：Q=2π×储能/每周期损耗；能量衰减时间 τ<sub>E</sub>=Q/ω。超导微波腔的 Q 可达 10<sup>10</sup> 量级，但腔中储能通常只有 J 级，对应的可维持时间在秒级；要把 J 级储能放大到 10<sup>44</sup> J 量级，需要 10<sup>44</sup> 个腔，其总质量与冷却代价又回到上一节的质量约束。脉冲功率系统的往返效率（储能—释放—回收）通常在 10%–90%，损失以焦耳热形式耗散，必须由散热系统带走。</p>
+
+<p class="body-p">更根本的是熵代价。任何信息擦除至少耗散 k<sub>B</sub>T ln2 的能量（Landauer 极限）；任何压缩真空或卡西米尔型负能制备都需要输入能量并增加环境熵。因此在热力学层面，“用有限能源循环制造负能量”不可能是无损的：循环效率 η<sub>cycle</sub>&lt;1，可用能单调减少。可靠性模型必须把这一项作为固定损耗计入 E<sub>loss</sub>，否则能量预算会被系统性高估。</p>
+
+<h1 id="s5">五、量子可靠性约束：负能量寿命与可持续性上限</h1>
+
+<p class="body-p">第四章的结论建立在能量守恒与热力学之上，还没有用到“负能量”的特殊量子性质。真正让超光速工程区别于普通高能工程的是：它所需的负能量在量子场论中受不等式约束。本章把这个约束写成可靠性函数的形式。</p>
+
+<h2 id="s5-1">（一）Ford–Roman 量子不等式</h2>
+
+<p class="body-p">对任意类时世界线，加权平均的负能密度满足：</p>
+
+<p class="formula-p">$$\langle \rho \rangle_\tau \ge -\frac{3\hbar}{32\pi^2 c^3 \tau^4}$$</p>
+
+<p class="body-p">其中 τ 为采样时间，C<sub>QI</sub>=3ħ/(32π²c³)=3.72×10<sup>−62</sup> J·s⁴/m³。不同场、不同态、不同时空背景会改变前因子（数量级不变），但 τ<sup>−4</sup> 的标度是稳健的。这个不等式不是“技术限制”，而是量子场论中真空涨落与能量条件相互制约的结果；要违反它，就必须修改量子场论或因果结构本身。</p>
+
+<h2 id="s5-2">（二）可持续负能密度上限函数</h2>
+
+<p class="body-p">把不等式改写为“给定采样时间 τ 时，允许的最大负能密度”与“给定负能密度 |ρ| 时，允许的最长维持时间”：</p>
+
+<p class="formula-p">$$\rho_c(\tau) = \frac{C_{\mathrm{QI}}}{\tau^4}, \qquad \tau_{\max}(|\rho|) = \left(\frac{C_{\mathrm{QI}}}{|\rho|}\right)^{1/4}$$</p>
+
+<table class="data-table">
+  <caption class="table-caption">表 7 不同时间尺度下量子不等式允许的负能密度上限</caption>
+  <colgroup>
+    <col width="20%">
+    <col width="26%">
+    <col width="28%">
+    <col width="26%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>采样时间 τ</th>
+      <th>允许 |ρ| 上限（J/m³）</th>
+      <th>对应物理场景</th>
+      <th>与卡西米尔 1 µm 比较</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1 s</td>
+      <td>3.7×10<sup>−62</sup></td>
+      <td>宏观任务窗口</td>
+      <td>低约 58 个数量级</td>
+    </tr>
+    <tr>
+      <td>1 µs</td>
+      <td>3.7×10<sup>−38</sup></td>
+      <td>微秒脉冲</td>
+      <td>低约 34 个数量级</td>
+    </tr>
+    <tr>
+      <td>1 ns</td>
+      <td>3.7×10<sup>−26</sup></td>
+      <td>光穿越 0.3 m</td>
+      <td>低约 22 个数量级</td>
+    </tr>
+    <tr>
+      <td>1 fs</td>
+      <td>3.7×10<sup>−2</sup></td>
+      <td>飞秒脉冲；1 µm 卡西米尔的允许寿命≈3 fs</td>
+      <td>约高 2 个数量级</td>
+    </tr>
+    <tr>
+      <td>1 as</td>
+      <td>3.7×10<sup>10</sup></td>
+      <td>阿秒物理</td>
+      <td>高约 14 个数量级</td>
+    </tr>
+    <tr>
+      <td>普朗克时间 5.4×10<sup>−44</sup> s</td>
+      <td>约 4.4×10<sup>111</sup></td>
+      <td>普朗克尺度，理论边界</td>
+      <td>极高但不可维持</td>
+    </tr>
+  </tbody>
+</table>
+<p class="table-note">注：ρ<sub>c</sub>=C<sub>QI</sub>/τ⁴，C<sub>QI</sub>=3.72×10<sup>−62</sup> J·s⁴/m³；卡西米尔密度取 −4.3×10<sup>−4</sup> J/m³。</p>
+
+<h2 id="s5-3">（三）几何需求与量子允许的缺口</h2>
+
+<p class="body-p">把第四章的需求侧与表 7 放在一起，就得到超光速工程的核心数量级缺口。1 m 喉部按 1 m³ 体积折算的负能密度约 10<sup>43</sup>–10<sup>44</sup> J/m³，对应的允许维持时间 τ<sub>max</sub>≈(3.72×10<sup>−62</sup>/10<sup>44</sup>)<sup>1/4</sup>≈4.4×10<sup>−27</sup> s。这比光穿过 1 m 所需的时间（约 3.3×10<sup>−9</sup> s）短 18 个数量级，比人类反应或任何宏观控制回路快 20 个数量级以上。换言之，即使负能量瞬间出现，它也在任何可控过程开始之前就消失。</p>
+
+<p class="body-p">若换一种问法：要在 1 年（3.15×10<sup>7</sup> s）内维持 10<sup>44</sup> J/m³，需要量子不等式允许的密度上限为 C<sub>QI</sub>/(3.15×10<sup>7</sup>)<sup>4</sup>≈3.7×10<sup>−92</sup> J/m³；与需求之比约 10<sup>136</sup>。这就是第一章“可靠度下溢为零”的来源。</p>
+
+<h2 id="s5-4">（四）负能供给的随机模型</h2>
+
+<p class="body-p">若把负能量看成量子涨落的“闪烁”，则可以把可用性写成量子负荷 Λ=|ρ|τ⁴/C<sub>QI</sub> 的函数。最简单的两类模型是：(i) 硬截断模型——Λ≤1 时可用概率为 1，Λ&gt;1 时为 0，对应“严格 QI”；(ii) 指数抑制模型——可用概率 p≈exp(−aΛ<sup>γ</sup>)，允许在 Λ&gt;1 时有小概率超阈值涨落。硬截断模型对应把 QI 当作严格不等式；指数抑制模型允许违反，但概率极小。哪一种符合真实量子场，正是 H1 要检验的问题。</p>
+
+<p class="body-p">无论采用哪种模型，对宏观任务（Λ≈10<sup>136</sup>）而言可用概率都是 zero（或 exp(−10<sup>136</sup>) 量级）。可靠性理论在这里给出的不是“低可靠度”，而是“在标准物理框架内不可达”。</p>
+
+<h2 id="s5-5">（五）可检验的探针假设 H1–H3</h2>
+
+<p class="body-p">为了让否定性结论不等于“不可检验的断言”，本文件提出三项<strong>待验假设</strong>。它们的作用是把“宏观不可行”的结论拆成可以在实验室里逐步检验的命题：如果它们被违反，现有边界就必须重写；如果它们成立，边界就获得实验支撑。</p>
+
+<table class="data-table">
+  <caption class="table-caption">表 8 三项可检验探针假设（均为待验猜想，尚无实验支持）</caption>
+  <colgroup>
+    <col width="12%">
+    <col width="28%">
+    <col width="24%">
+    <col width="36%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>编号</th>
+      <th>陈述</th>
+      <th>理论依据</th>
+      <th>可测预言与判决途径</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>H1</td>
+      <td>负能涨落超过量子不等式允许值的概率随 Λ 指数下降：P(ρ,τ)≤exp(−aΛ<sup>γ</sup>)，Λ=|ρ|τ⁴/C<sub>QI</sub>，待定 γ≈1</td>
+      <td>量子不等式的统计解释；真空涨落高斯性近似</td>
+      <td>在卡西米尔腔、压缩真空或超导谐振腔中测负能密度分布与超阈值事件率；若发现 Λ≈1 处无抑制或抑制显著偏离，则假设被修正</td>
+    </tr>
+    <tr>
+      <td>H2</td>
+      <td>可在宏观时间维持的负能装置，其寿命对量子负荷服从逆幂律标度：L=L<sub>0</sub>Λ<sup>−n</sup>（n&gt;0），且大 Λ 时威布尔形状参数 β&gt;1</td>
+      <td>加速寿命理论；负能装置的损伤累积机理</td>
+      <td>对同一装置在多个 (ρ, τ) 组合下做加速寿命试验，拟合 L 与 Λ 的斜率并检验 β 是否随应力增大；见试验文件 RT-02、RT-04</td>
+    </tr>
+    <tr>
+      <td>H3</td>
+      <td>任何有限能源系统的任务可靠度满足 R(T)≤exp(−K/E<sub>x</sub>)，E<sub>x</sub> 为系统可用能，K 为任务需求系数</td>
+      <td>可用能（㶲）守恒与热力学第二定律；指数型可靠度假设</td>
+      <td>在能量闭环台架上改变储能与任务剖面，测量任务保时率 R 与 E<sub>x</sub> 的关联系数 K；见试验文件 RT-06</td>
+    </tr>
+  </tbody>
+</table>
+<p class="table-note">注：H1–H3 为本文件提出的探针假设，不是已有实验结论；其价值在于给出可证伪的实验判据。</p>
+
+<p class="body-p">此外可定义一个辅助性假设 H4：几何可靠度随“需求/允许”比呈指数下降，R<sub>geo</sub>=exp[−c(ρ<sub>req</sub>/ρ<sub>c</sub>(τ))<sup>α</sup>]，其中 α 在指数抑制图像下取 1、在 QI 饱和图像下取 4。H4 只能通过数值试验（全观测者能量条件检验与参数扫描）检验，见试验文件 RT-05。</p>
+
+<h1 id="s6">六、失效物理、失效模式与失效级联</h1>
+
+<p class="body-p">可靠性工程把“失效”看作系统从规定功能退出的状态。对超光速系统，失效不是零件坏了，而是几何、能量、控制三者的耦合被打破。本章按失效物理列出主要模式，并给出失效模式与影响分析（FMEA）表。</p>
+
+<h2 id="s6-1">（一）曲速系统的失效模式</h2>
+
+<table class="data-table">
+  <caption class="table-caption">表 9 曲速驱动系统的主要失效模式（FMEA 摘要）</caption>
+  <colgroup>
+    <col width="10%">
+    <col width="20%">
+    <col width="26%">
+    <col width="24%">
+    <col width="10%">
+    <col width="10%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>编号</th>
+      <th>失效模式</th>
+      <th>机理</th>
+      <th>后果</th>
+      <th>S/O/D</th>
+      <th>风险</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>F01</td>
+      <td>负能供给中断</td>
+      <td>量子涨落寿命短于维持时间；源耗散</td>
+      <td>泡壁坍缩，任务失败</td>
+      <td>10/9/9</td>
+      <td>极高</td>
+    </tr>
+    <tr>
+      <td>F02</td>
+      <td>泡壁动力学/半经典不稳定</td>
+      <td>急剧蓝移、霍金式辐射、能量暴增</td>
+      <td>结构破坏或辐射危害</td>
+      <td>10/8/8</td>
+      <td>极高</td>
+    </tr>
+    <tr>
+      <td>F03</td>
+      <td>因果/视界隔离</td>
+      <td>泡内信号追不上前壁</td>
+      <td>乘员无法控制、转向、关闭</td>
+      <td>9/8/6</td>
+      <td>高</td>
+    </tr>
+    <tr>
+      <td>F04</td>
+      <td>无法自加速</td>
+      <td>曲速泡是惯性物质壳，须外部推进</td>
+      <td>任务剖面不成立</td>
+      <td>9/9/5</td>
+      <td>高</td>
+    </tr>
+    <tr>
+      <td>F05</td>
+      <td>负能源共因失效</td>
+      <td>单一负能机制；无可用冗余</td>
+      <td>整链失效</td>
+      <td>10/8/7</td>
+      <td>极高</td>
+    </tr>
+    <tr>
+      <td>F06</td>
+      <td>潮汐力/辐射超限</td>
+      <td>壁面附近曲率梯度、量子辐射</td>
+      <td>人员与载荷损伤</td>
+      <td>9/7/6</td>
+      <td>高</td>
+    </tr>
+  </tbody>
+</table>
+<p class="table-note">注：S/O/D 分别为严重度、发生率、可探测度评分（1–10），风险优先数 RPN=S×O×D；评分为本文件的示例性评估，不是实测数据。</p>
+
+<h2 id="s6-2">（二）虫洞系统的失效模式</h2>
+
+<p class="body-p">可穿越虫洞的失效模式与曲速泡有对应关系，但多了“喉部几何”这一独立自由度。喉部闭合由外扩条件 b′(r<sub>0</sub>)&lt;1 被破坏引起；潮汐力由喉部半径与质量决定；半经典不稳定性会让喉部在有限时间内坍缩；负能壁破裂则导致出口不可控。表 10 给出摘要。</p>
+
+<table class="data-table">
+  <caption class="table-caption">表 10 可穿越虫洞的主要失效模式</caption>
+  <colgroup>
+    <col width="10%">
+    <col width="22%">
+    <col width="28%">
+    <col width="24%">
+    <col width="16%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>编号</th>
+      <th>失效模式</th>
+      <th>机理</th>
+      <th>后果</th>
+      <th>可探测性</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>W01</td>
+      <td>喉部闭合</td>
+      <td>外扩条件破坏；负能密度下降</td>
+      <td>通道断开，可能夹断物体</td>
+      <td>低（喉部内部）</td>
+    </tr>
+    <tr>
+      <td>W02</td>
+      <td>潮汐超限</td>
+      <td>r<sub>0</sub> 太小或质量分布不均</td>
+      <td>人员/载荷损伤</td>
+      <td>可经曲率测量预判</td>
+    </tr>
+    <tr>
+      <td>W03</td>
+      <td>半经典不稳定性</td>
+      <td>蓝移反馈、负能壁量子涨落</td>
+      <td>结构衰变、辐射</td>
+      <td>理论可预判，实验未验</td>
+    </tr>
+    <tr>
+      <td>W04</td>
+      <td>CTC 因果反馈</td>
+      <td>两端相对运动产生闭合类时曲线</td>
+      <td>因果性破坏、逻辑悖论</td>
+      <td>理论判据可判</td>
+    </tr>
+    <tr>
+      <td>W05</td>
+      <td>负能共因失效</td>
+      <td>单一喉部负能支撑机制</td>
+      <td>整链失效</td>
+      <td>低</td>
+    </tr>
+  </tbody>
+</table>
+<p class="table-note">注：W01–W05 对应 Morris–Thorne 度规的外扩条件、潮汐约束与量子不等式分析；评分从略。</p>
+
+<h2 id="s6-3">（三）共因失效与负能量单点</h2>
+
+<p class="body-p">经典可靠性用 β 因子模型描述共因失效：系统失效概率由独立失效部分与共因部分叠加，共因比例 β 通常取 1%–10%。超光速系统的负能机制如果是单一的（例如只有一种量子场过程能产生所需负能），则 β=100%：全部单元同时失效。这意味着任何试图用“多套负能装置”提高可靠度的设计，在共因层面都退化为单点系统。要在架构上避免这一点，唯一途径是引入<strong>相互独立的物理机制</strong>——而这在标准物理内并不存在，因为负能量自始至终来自同一类量子效应。</p>
+
+<h2 id="s6-4">（四）可靠度框图与数值示例</h2>
+
+<p class="body-p">把曲速任务按串联链路建模：能源→转换→负能发生→维持控制→安全关闭，五个环节可靠度示例为 0.999、0.999、0.99、0.99、0.999，则系统可靠度 R=0.999²×0.99²×0.999≈0.987；再乘能量可靠度 0.999 得到 0.986。若任一环节降到 0.9（例如负能发生率），系统可靠度立即降到 0.888 以下。串联链的脆弱性说明：在可靠性分配时，最薄弱的负能环节决定整个系统，增加其他环节的裕度几乎没有收益。</p>
+
+<h2 id="s6-5">（五）设计准则</h2>
+
+<p class="body-p">尽管当前不可实现，本文件仍给出八条设计准则，供未来任何方案在概念阶段自查：其一，需求最小化——优先降低所需负能密度与维持时间，而非提高装置能力；其二，不依赖负能冗余——若某设计需要 n 套负能单元并联，它在物理上已不成立；其三，失效安全——任何异常都自动进入耗散态，不遗留持久负能区；其四，任务窗口最短化；其五，外部预置控制——不把控制权放在视界之内；其六，裕度不低于 3σ，并按表 5 方法折算为失效概率；其七，可观测性与共因隔离；其八，设置明确的停止规则与不可逾越的物理边界。</p>
+
+<h1 id="s7">七、理论边界的定量结论</h1>
+
+<p class="body-p">本章把前六章的结论整理成三类边界，并说明“改变结论需要什么条件”。这一区分对政策与研究立项都很重要：它避免了把“暂时做不到”与“被物理定律禁止”混为一谈。</p>
+
+<h2 id="s7-1">（一）三类“不可能”的区分</h2>
+
+<p class="body-p"><strong>工程不可能</strong>指原理允许但成本、材料、能量规模超出当前能力，例如用化学火箭做星际航行；<strong>物理不可能</strong>指违反已被广泛验证的物理定律，例如永动机；<strong>逻辑不可能</strong>指自相矛盾，例如“在某参考系中先果后因但仍要求因果律成立”。按 2026 年的证据，超光速曲速与可穿越虫洞属于<strong>强证据的物理边界</strong>：它们要求负能量，而负能量在量子场论中受 QI 约束，所需量级比允许值高约 136 个数量级。这一边界不是数学定理意义的“绝对禁止”，因为修改引力、额外维度、非局域量子场论等方向尚未被完全排除；但任何修改必须同时通过引力波速度（GW170817 给出约 10<sup>−15</sup> 的约束）、后牛顿参数和实验室检验，门槛极高。</p>
+
+<h2 id="s7-2">（二）改变结论所需的条件</h2>
+
+<p class="body-p">若未来要使上述结论发生实质变化，至少需要下列四类证据之一：其一，实验观测到 QI 被违反（即 H1 被否证，出现 Λ≫1 的稳定负能事件）；其二，发现不依赖量子涨落的宏观负能机制，例如新场或新维度导致的“负能物质”；其三，修改引力理论且通过所有现有观测约束；其四，发现新的因果结构理论，使得类空间隔上的信息传递不与相对论冲突。前三类都可以用本文件与试验大纲定义的判据去检验；第四类目前只有理论猜想，没有实验接口。</p>
+
+<h2 id="s7-3">（三）与经典航天可靠性工程的对照</h2>
+
+<table class="data-table">
+  <caption class="table-caption">表 11 超光速可靠性模型与经典航天可靠性工程的对照</caption>
+  <colgroup>
+    <col width="20%">
+    <col width="26%">
+    <col width="26%">
+    <col width="28%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>维度</th>
+      <th>经典航天可靠性</th>
+      <th>超光速系统（本文件）</th>
+      <th>差异根源</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>失效统计</td>
+      <td>大量样本，威布尔/指数分布</td>
+      <td>无整机样本，仅子部件可测</td>
+      <td>无实物、无飞行试验</td>
+    </tr>
+    <tr>
+      <td>冗余</td>
+      <td>并联、冷备、降额有效</td>
+      <td>负能不可冗余，冗余退化为更短寿命</td>
+      <td>QI 与共因物理限制</td>
+    </tr>
+    <tr>
+      <td>加速寿命</td>
+      <td>温度、电压、振动加速</td>
+      <td>仅子部件可用；整机不可加速</td>
+      <td>无法制造宏观负能</td>
+    </tr>
+    <tr>
+      <td>维修性</td>
+      <td>可修、可换件</td>
+      <td>失效即不可逆，无维修窗口</td>
+      <td>失效是几何/量子过程</td>
+    </tr>
+    <tr>
+      <td>安全裕度</td>
+      <td>按 σ 设计，NASA 常用 1.4 以上</td>
+      <td>需求与允许差约 10<sup>136</sup> 倍</td>
+      <td>物理定律级边界</td>
+    </tr>
+    <tr>
+      <td>停止规则</td>
+      <td>按成本/进度决策</td>
+      <td>按物理判据（QI 违反、新机制）决策</td>
+      <td>避免无根据投入</td>
+    </tr>
+  </tbody>
+</table>
+<p class="table-note">注：经典航天可靠性惯例参考文献与工程标准；表中为定性对照。</p>
+
+<h1 id="s8">八、结论与建议</h1>
+
+<h2 id="s8-1">（一）主要结论</h2>
+
+<p class="body-p">可靠性理论不能把超光速变成可行，但它能把可行性争论变成可计算的命题。本文件的结论可归纳为四点：第一，超光速系统的可靠度上限由量子不等式与总能量供给共同决定，在标准物理内两者相差约 136 个数量级；第二，负能量不可冗余、不可储存、不可维护，经典冗余策略不适用；第三，能量可靠性与量子负荷是可以分别测量和建模的，这为子部件试验提供了明确对象；第四，H1–H3 三项探针假设给出了把“边界”转化为“可检验命题”的路径。</p>
+
+<h2 id="s8-2">（二）理论侧研究议程</h2>
+
+<p class="body-p">建议优先开展六项工作：其一，把 QI 在曲速与虫洞几何中的适用条件严格化（不同场、不同态、不同背景的前因子）；其二，建立负能装置的能量-寿命本构模型并开展加速寿命试验；其三，对 H1–H3 做预注册的判决试验设计；其四，把能量预算、可用能与可靠度写入统一的系统模型；其五，研究负能不可冗余命题的严格表述与可能例外；其六，建立与开源数据、预注册、同行评议配套的治理机制。</p>
+
+<h2 id="s8-3">（三）与试验文件的接口</h2>
+
+<p class="body-p">本文件定义概念、公式与假设，配套的《超光速工程可靠性试验大纲》给出 10 项试验（RT-01 起）与 4 项判决试验的具体参数、判据与统计方法。两文件共用同一套符号：Λ 为量子负荷，R<sub>E</sub> 为能量可靠度，H1–H3 为探针假设。阅读顺序建议先本文件（理解为什么测），再试验文件（理解怎么测、怎么判）。</p>
+
+<h1 id="s9">参考文献</h1>
+
+<p class="ref-p">[1] Alcubierre M. The warp drive: hyper-fast travel within general relativity. Classical and Quantum Gravity, 11: L73–L77, 1994.</p>
+<p class="ref-p">[2] Pfenning M J, Ford L H. The unphysical nature of “warp drive”. Classical and Quantum Gravity, 14: L17–L21, 1997.</p>
+<p class="ref-p">[3] Ford L H, Roman T A. Averaged energy conditions and quantum inequalities. Physical Review D, 51: 4277–4286, 1995.</p>
+<p class="ref-p">[4] Ford L H, Roman T A. Quantum inequality restrictions on negative energy density in flat spacetime. Physical Review D, 53: 1988–1995, 1996.</p>
+<p class="ref-p">[5] Van den Broeck C. A warp drive with more reasonable total energy requirements. Classical and Quantum Gravity, 16: 3973–3979, 1999.</p>
+<p class="ref-p">[6] Natário J. Warp drive with zero expansion. Classical and Quantum Gravity, 19: 1157–1165, 2002.</p>
+<p class="ref-p">[7] Bobrick A, Martire G A. Introducing physical warp drives. Classical and Quantum Gravity, 38: 105009, 2021.</p>
+<p class="ref-p">[8] Santiago J, Schuster S, Visser M. Generic warp drives violate the null energy condition. Physical Review D, 105: 064038, 2022.</p>
+<p class="ref-p">[9] Fuchs J C, Helmerich A, Bobrick A, Sellers B, Melcher B, Martire G A. Constant-velocity physical warp drive solution for sub-luminal travel. arXiv:2405.02709, 2024.</p>
+<p class="ref-p">[10] Morris M S, Thorne K S. Wormholes in spacetime and their use for interstellar travel: a tool for teaching general relativity. American Journal of Physics, 56: 395–412, 1988.</p>
+<p class="ref-p">[11] Barceló C, Finazzi S, Liberati S. Semiclassical instability of dynamical warp drives. Physical Review D, 79: 024016, 2009.</p>
+<p class="ref-p">[12] Casimir H B G. On the attraction between two perfectly conducting plates. Proceedings of the Koninklijke Nederlandse Akademie van Wetenschappen, 51: 793–795, 1948.</p>
+<p class="ref-p">[13] Lamoreaux S K. Demonstration of the Casimir force in the 0.6 to 6 µm range. Physical Review Letters, 78: 5–8, 1997.</p>
+<p class="ref-p">[14] Gao P, Jafferis D L, Wall A C. Traversable wormholes via a double trace deformation. Journal of High Energy Physics, 12: 151, 2017.</p>
+<p class="ref-p">[15] Maldacena J, Milekhin A, Popov F. Traversable wormholes in four dimensions. Physical Review D, 98: 086022, 2018.</p>
+<p class="ref-p">[16] Jafferis D, Zlokapa A, Lykkas D, et al. Traversable wormhole dynamics on a quantum processor. Nature, 612: 51–55, 2022.</p>
+<p class="ref-p">[17] Weibull W. A statistical distribution function of wide applicability. Journal of Applied Mechanics, 18: 293–297, 1951.</p>
+<p class="ref-p">[18] Meeker W Q, Escobar L A. Statistical Methods for Reliability Data. New York: Wiley, 1998.</p>
+<p class="ref-p">[19] Nelson W. Accelerated Testing: Statistical Models, Test Plans, and Data Analysis. New York: Wiley, 1990.</p>
+<p class="ref-p">[20] Landauer R. Irreversibility and heat generation in the computing process. IBM Journal of Research and Development, 5: 183–191, 1961.</p>
+<p class="ref-p">[21] Abbott B P, et al. GW170817: Observation of gravitational waves from a binary neutron star inspiral. Physical Review Letters, 119: 161101, 2017.</p>
+<p class="ref-p">[22] Bionta R M, et al. Observation of a neutrino burst in coincidence with supernova 1987A. Physical Review Letters, 58: 1494–1496, 1987.</p>
+<p class="ref-p">[23] Barceló C, Liberati S, Visser M. Analogue gravity. Living Reviews in Relativity, 14: 3, 2011.</p>
+<p class="ref-p">[24] Le A. arXiv:2602.18023, 2026（全观测者能量条件数值检验）。</p>
+
+<p class="end-note">—— 全文完 ——</p>
+
+</section>
+</body>
+</html>
