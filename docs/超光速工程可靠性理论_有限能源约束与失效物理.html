@@ -401,14 +401,8 @@ h2 {
   <p class="cover-date">2026 年 12 月</p>
   <p class="cover-note">本文件与《超光速工程方案可行性研究：曲速驱动与可穿越虫洞》及《超光速工程可靠性试验大纲》配套使用；文中数量级均依赖所注假设，不构成工程实现承诺。</p>
 </section>
-<section role="cover">
-<nav class="doc-toc" aria-label="文档目录" data-levels="2">
-<p class="toc-title">目录</p>
-<ol class="toc-list" style="list-style:none"><li><a href="#s1">一、执行摘要</a><ol style="list-style:none"><li><a href="#s1-1">（一）主要结论</a></li><li><a href="#s1-2">（二）关键参数与量级</a></li><li><a href="#s1-3">（三）范围与边界声明</a></li></ol></li><li><a href="#s2">二、超光速可靠性问题的特殊结构</a><ol style="list-style:none"><li><a href="#s2-1">（一）经典可靠性工程的适用性与边界</a></li><li><a href="#s2-2">（二）三条超常约束</a></li><li><a href="#s2-3">（三）可靠性问题的统一提法</a></li></ol></li><li><a href="#s3">三、可靠性数学基础与向极端条件的扩展</a><ol style="list-style:none"><li><a href="#s3-1">（一）可靠度、失效率与寿命</a></li><li><a href="#s3-2">（二）威布尔分布与失效模式</a></li><li><a href="#s3-3">（三）系统模型与冗余的物理上限</a></li><li><a href="#s3-4">（四）加速寿命与退化模型</a></li><li><a href="#s3-5">（五）小样本可靠性与贝叶斯更新</a></li><li><a href="#s3-6">（六）面向超光速工程的扩展定义</a></li></ol></li><li><a href="#s4">四、能量可靠性理论：有限能源约束下的系统设计</a><ol style="list-style:none"><li><a href="#s4-1">（一）可用能、比能与储能层级</a></li><li><a href="#s4-2">（二）能量收支方程与净可用能判据</a></li><li><a href="#s4-3">（三）曲速泡与虫洞的能量需求标度</a></li><li><a href="#s4-4">（四）有限能源的可行性边界</a></li><li><a href="#s4-5">（五）能量循环、储能效率与熵代价</a></li></ol></li><li><a href="#s5">五、量子可靠性约束：负能量寿命与可持续性上限</a><ol style="list-style:none"><li><a href="#s5-1">（一）Ford–Roman 量子不等式</a></li><li><a href="#s5-2">（二）可持续负能密度上限函数</a></li><li><a href="#s5-3">（三）几何需求与量子允许的缺口</a></li><li><a href="#s5-4">（四）负能供给的随机模型</a></li><li><a href="#s5-5">（五）可检验的探针假设 H1–H3</a></li></ol></li><li><a href="#s6">六、失效物理、失效模式与失效级联</a><ol style="list-style:none"><li><a href="#s6-1">（一）曲速系统的失效模式</a></li><li><a href="#s6-2">（二）虫洞系统的失效模式</a></li><li><a href="#s6-3">（三）共因失效与负能量单点</a></li><li><a href="#s6-4">（四）可靠度框图与数值示例</a></li><li><a href="#s6-5">（五）设计准则</a></li></ol></li><li><a href="#s7">七、理论边界的定量结论</a><ol style="list-style:none"><li><a href="#s7-1">（一）三类“不可能”的区分</a></li><li><a href="#s7-2">（二）改变结论所需的条件</a></li><li><a href="#s7-3">（三）与经典航天可靠性工程的对照</a></li></ol></li><li><a href="#s8">八、结论与建议</a><ol style="list-style:none"><li><a href="#s8-1">（一）主要结论</a></li><li><a href="#s8-2">（二）理论侧研究议程</a></li><li><a href="#s8-3">（三）与试验文件的接口</a></li></ol></li><li><a href="#s9">参考文献</a></li></ol>
-</nav>
-</section>
 
-
+<nav class="doc-toc" data-levels="2"></nav>
 
 <section role="body" data-page-restart="1">
 
@@ -878,6 +872,8 @@ h2 {
 <p class="table-note">注：按需求 1.21×10<sup>44</sup> J（1 m 喉部）与 1.21×10<sup>48</sup> J（100 m 泡）折算；银河系光度取 1.5×10<sup>37</sup> W；宇宙普通物质质量取 1.5×10<sup>53</sup> kg。表中“个数”仅表示能量数量级，不代表工程可行。</p>
 
 <p class="body-p">表 6 的含义是直白的：在“仅使用人类可收集能量”的约束下，两条路线的能量可靠度都远低于任何工程门槛。只有当可收集能量达到恒星甚至星系尺度时，需求侧才可能被满足；而这时“有限能源”的问题就从“够不够”变成“如何收集、如何储存、如何管理”——这正是卡达舍夫等级（Kardashev scale）意义上的文明尺度问题。</p>
+
+<p class="body-p"><strong>把表 6 的“个数”换算成“尺寸”，是同一约束的另一种读法。</strong>给定可调度能量 E，虫洞喉部半径上界为 r<sub>0</sub>≤E/E<sub>1</sub>、曲速泡半径上界为 R≤(E/E<sub>1</sub>)(c/v<sub>s</sub>)<sup>2</sup>（乐观口径，Δ≈R、v<sub>s</sub>→c），其中 E<sub>1</sub>=c<sup>4</sup>/G≈1.21×10<sup>44</sup> J/m；若按量子不等式取普朗克壁厚，则 R≤l<sub>P</sub>√(E/E<sub>Pl</sub>)，E<sub>Pl</sub>≈1.96 GJ。按当前可用能源形式代入：全人类年一次能源（约 6.2×10<sup>20</sup> J）对应 r<sub>0</sub> 与乐观 R 均不超过约 5×10<sup>−24</sup> m；10 GWh 级储能电站（3.6×10<sup>13</sup> J）约 3×10<sup>−31</sup> m；1 kg 铀-235（8.2×10<sup>13</sup> J）约 6.8×10<sup>−31</sup> m；单台装置按普朗克壁厚口径的曲速泡上界再降数倍至 10<sup>−33</sup>–10<sup>−31</sup> m。换言之，表 6 中“折合 1 m 喉部个数为 10<sup>−24</sup> 量级”与“全人类年能源只够 10<sup>−24</sup> m 喉部”是同一句话。完整的能源阶梯、卡西米尔负能供给的体积边界与“尺寸—能量”反算表，见主报告《超光速工程方案可行性研究》第六章（表 5–表 7）。</p>
 
 <h2 id="s4-5">（五）能量循环、储能效率与熵代价</h2>
 
